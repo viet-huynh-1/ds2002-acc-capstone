@@ -7,7 +7,7 @@ Which ACC men's basketball teams are as good as their records, and which ones bu
 - **Notebook:** [`ACC Reality Check.ipynb`](ACC%20Reality%20Check.ipynb) (pipeline, the six answers, charts, decision log)
 - **API:** `https://gzw2nc.pythonanywhere.com` (PythonAnywhere account `gzw2nc`) (code in [`api/`](api/))
 - **Reflection:** at the end of the notebook, section 7
-- **Presentation video:** TODO: add the link
+- **Presentation video:** https://youtu.be/4rbcAEMkyKY
 
 ## Sources and pull dates
 
@@ -98,4 +98,4 @@ The answers to the five reflection questions are at the end of the notebook, in 
 
 ## Presentation video
 
-TODO: add the link to the recorded presentation (eight minutes or less).
+[Watch the presentation on YouTube](https://youtu.be/4rbcAEMkyKY)
