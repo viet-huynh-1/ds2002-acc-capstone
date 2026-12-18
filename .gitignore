@@ -1,3 +1,4 @@
-raw/
+raw/*
+!raw/torvik/
 __pycache__/
 .ipynb_checkpoints/

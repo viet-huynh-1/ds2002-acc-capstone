@@ -5,7 +5,7 @@ DS2002 Fall 2026 capstone · **Viet Huynh** (solo project)
 Which ACC men's basketball teams are as good as their records, and which ones built their records on easy opponents? This project pulls Bart Torvik's team ratings and ESPN's game data, cleans and joins them in a pipeline, stores everything in a SQLite database (`acc.db`), answers six questions with SQL, and publishes the results as a FastAPI web API.
 
 - **Notebook:** [`ACC Reality Check.ipynb`](ACC%20Reality%20Check.ipynb) (pipeline, the six answers, charts, decision log)
-- **API:** `https://viet-huynh-1.pythonanywhere.com` (code in [`api/`](api/))
+- **API:** `https://gzw2nc.pythonanywhere.com` (PythonAnywhere account `gzw2nc`) (code in [`api/`](api/))
 - **Reflection:** at the end of the notebook, section 7
 - **Presentation video:** TODO: add the link
 
@@ -13,11 +13,11 @@ Which ACC men's basketball teams are as good as their records, and which ones bu
 
 | Source | Address | Pulled |
 |---|---|---|
-| Bart Torvik team ratings (CSV, one row per Division I team) | https://barttorvik.com/2027_team_results.csv | One snapshot per day, saved as `raw/torvik/torvik_YYYY-MM-DD.csv`. Snapshots used: 2026-12-14. |
-| ESPN scoreboard (JSON, every game an ACC team played on one date) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=2&dates=YYYYMMDD&limit=200 | Pulled 2026-12-14 for every date from 2026-11-01 through 2026-12-13 |
-| ESPN game summary (JSON, the box score for one game) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=GAME_ID | Pulled 2026-12-14 for all 204 finished games |
+| Bart Torvik team ratings (CSV, one row per Division I team) | https://barttorvik.com/2027_team_results.csv | One snapshot per day from 2026-11-18 through 2026-12-18, saved as `raw/torvik/torvik_YYYY-MM-DD.csv`. Downloaded on their own dates: 2026-12-14, 12-16, 12-17, 12-18. The other 27 were rebuilt on 2026-12-17 from Torvik's T-Rank Time Machine archive (https://barttorvik.com/timemachine/bundles/2027_team_results_daily.zip), where `torvik_D.csv` holds the archive's ratings dated D-1, rounded to 4 decimals. [`raw/torvik/SNAPSHOTS.md`](raw/torvik/SNAPSHOTS.md) lists the source of every file. |
+| ESPN scoreboard (JSON, every game an ACC team played on one date) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=2&dates=YYYYMMDD&limit=200 | Pulled 2026-12-14 for every date from 2026-11-01 through 2026-12-13, and 2026-12-18 for 2026-12-14 through 2026-12-17 |
+| ESPN game summary (JSON, the box score for one game) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=GAME_ID | Pulled with the scoreboards for all 215 finished games (204 on 2026-12-14, 11 on 2026-12-18) |
 
-Every raw response is saved under `raw/` and read from there on later runs. The `raw/` folder is not committed. The notebook rebuilds the ESPN files from the source; past Torvik snapshots cannot be downloaded again, but every snapshot is kept in the `ratings` table of `acc.db`.
+Every raw response is saved under `raw/` and read from there on later runs. The ESPN files in `raw/espn/` are not committed; the notebook rebuilds them from the source. The Torvik snapshots in `raw/torvik/` are committed, because a past day's file cannot be downloaded again; every snapshot is also kept in the `ratings` table of `acc.db`.
 
 ## How to run the notebook
 
@@ -43,7 +43,7 @@ Each run loads with `INSERT OR REPLACE`, so rerunning adds new games and snapsho
 
 ## The API
 
-Live address: **https://viet-huynh-1.pythonanywhere.com** (interactive docs at `/docs`). It reads only `acc.db` and uses `?` placeholders for every value that comes from a request.
+Live address: **https://gzw2nc.pythonanywhere.com** (interactive docs at `/docs`). It reads only `acc.db` and uses `?` placeholders for every value that comes from a request.
 
 | Route | Returns |
 |---|---|
@@ -88,7 +88,8 @@ ACC Reality Check.ipynb   the pipeline, answers, charts, and decision log
 acc.db                    the database the answers and the API come from
 api/main.py               the FastAPI application
 api/requirements.txt      packages the API needs
-raw/                      saved raw responses (not committed)
+raw/torvik/               the daily Torvik snapshots and SNAPSHOTS.md (committed)
+raw/espn/                 saved ESPN responses (not committed; rebuilt by the notebook)
 ```
 
 ## Reflection
